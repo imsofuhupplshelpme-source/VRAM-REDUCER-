@@ -2,14 +2,16 @@
   "schemaVersion": 1,
   "id": "vramcore",
   "version": "${version}",
-  "name": "VRAM Core (medidor)",
-  "description": "Mide la memoria de texturas y buffers de la GPU. No modifica nada del juego.",
+  "name": "VRAM Core",
+  "description": "Crea los atlas de relieve y brillo de Iris a la mitad y mide la memoria de la GPU.",
   "environment": "client",
+  "mixins": ["vramcore.mixins.json"],
   "entrypoints": { "client": ["dev.vramcore.VramMeter"] },
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "1.21.11",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "iris": ">=1.10.8 <1.10.9"
   }
 }

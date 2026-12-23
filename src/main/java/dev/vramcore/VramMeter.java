@@ -34,6 +34,8 @@ public final class VramMeter implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        selfTest();
+        if (!Config.METER) return;
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (disabled || ++ticks < INTERVAL_TICKS) return;
             ticks = 0;
@@ -44,6 +46,23 @@ public final class VramMeter implements ClientModInitializer {
                 System.err.println("[VRAM Core] Medidor desactivado: " + e);
             }
         });
+    }
+
+    /** Solo para GitHub: carga las clases modificadas para comprobar que el cambio se aplica. */
+    private static void selfTest() {
+        if (!Boolean.getBoolean("vramcore.autoprueba")) return;
+        try {
+            ClassLoader loader = VramMeter.class.getClassLoader();
+            Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader", false, loader);
+            Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader$PBRTextureAtlasSprite", false, loader);
+            System.out.println("[VRAM Core] AUTOPRUEBA CORRECTA "
+                    + net.minecraft.client.renderer.texture.TextureAtlasSprite.class.getName()
+                    + " " + net.minecraft.client.renderer.texture.TextureAtlas.class.getName());
+            System.exit(0);
+        } catch (Throwable t) {
+            t.printStackTrace();
+            System.exit(1);
+        }
     }
 
     private void report() throws IOException {
@@ -77,7 +96,8 @@ public final class VramMeter implements ClientModInitializer {
         peak = Math.max(peak, total);
         textures.sort(Comparator.comparingLong(Tex::bytes).reversed());
 
-        StringBuilder out = new StringBuilder("VRAM Core - medidor 0.1.0\n");
+        StringBuilder out = new StringBuilder("VRAM Core - 0.2.0\n");
+        out.append("Relieve y brillo a la mitad: ").append(HalfPbr.summary).append('\n');
         out.append("GPU: ").append(GL11C.glGetString(GL11C.GL_RENDERER)).append('\n');
         out.append("Texturas: ").append(textures.size()).append(" = ").append(mib(textureBytes)).append('\n');
         out.append("Buffers: ").append(buffers).append(" = ").append(mib(bufferBytes)).append('\n');

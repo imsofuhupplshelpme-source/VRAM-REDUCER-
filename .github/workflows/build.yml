@@ -15,6 +15,12 @@ jobs:
         with:
           gradle-version: '9.2.1'
       - run: gradle build --stacktrace
+      - name: Autoprueba con Iris y Sodium
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          timeout 900 gradle autoprueba --stacktrace 2>&1 | tee autoprueba.log
+          grep -q "AUTOPRUEBA CORRECTA" autoprueba.log
       - uses: actions/upload-artifact@v4
         with:
           name: vramcore-jar
@@ -23,10 +29,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v0.1.0-medidor
-          JAR=build/libs/vramcore-0.1.0-medidor.jar
+          TAG=v0.2.0
+          JAR=build/libs/vramcore-0.2.0.jar
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "$GITHUB_SHA" --title "VRAM Core 0.1.0 (medidor)" --notes "Solo mide la memoria de la GPU. Minecraft 1.21.11, Fabric."
+            gh release create "$TAG" "$JAR" --target "$GITHUB_SHA" --title "VRAM Core 0.2.0" --notes "Relieve y brillo a la mitad en atlas grandes. Requiere Iris 1.10.8. Minecraft 1.21.11, Fabric."
           fi
