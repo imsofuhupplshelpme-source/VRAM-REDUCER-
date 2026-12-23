@@ -53,8 +53,8 @@ public final class VramMeter implements ClientModInitializer {
         if (!Boolean.getBoolean("vramcore.autoprueba")) return;
         try {
             ClassLoader loader = VramMeter.class.getClassLoader();
-            Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader", false, loader);
-            Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader$PBRTextureAtlasSprite", false, loader);
+            expectInjected(Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader", false, loader), 8);
+            expectInjected(Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader$PBRTextureAtlasSprite", false, loader), 1);
             System.out.println("[VRAM Core] AUTOPRUEBA CORRECTA "
                     + net.minecraft.client.renderer.texture.TextureAtlasSprite.class.getName()
                     + " " + net.minecraft.client.renderer.texture.TextureAtlas.class.getName());
@@ -63,6 +63,13 @@ public final class VramMeter implements ClientModInitializer {
             t.printStackTrace();
             System.exit(1);
         }
+    }
+
+    private static void expectInjected(Class<?> type, int expected) {
+        long found = java.util.Arrays.stream(type.getDeclaredMethods())
+                .filter(m -> m.getName().contains("vramcore$")).count();
+        System.out.println("[VRAM Core] " + type.getSimpleName() + ": " + found + " cambios insertados");
+        if (found != expected) throw new IllegalStateException("se esperaban " + expected);
     }
 
     private void report() throws IOException {
