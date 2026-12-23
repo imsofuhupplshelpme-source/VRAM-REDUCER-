@@ -3,15 +3,12 @@
   "id": "vramcore",
   "version": "${version}",
   "name": "VRAM Core",
-  "description": "Crea los atlas de relieve y brillo de Iris a la mitad y mide la memoria de la GPU.",
+  "description": "Limita la memoria de video que reserva Voxy. Sin coste durante el juego.",
   "environment": "client",
-  "mixins": ["vramcore.mixins.json"],
-  "entrypoints": { "client": ["dev.vramcore.VramMeter"] },
+  "entrypoints": { "preLaunch": ["dev.vramcore.VramCore"] },
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "1.21.11",
-    "java": ">=21",
-    "fabric-api": "*",
-    "iris": ">=1.10.8 <1.10.9"
+    "java": ">=21"
   }
 }

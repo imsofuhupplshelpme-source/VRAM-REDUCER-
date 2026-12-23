@@ -2,24 +2,14 @@ plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT'
 }
 
-version = '0.2.0'
+version = '1.0.0'
 group = 'dev.vramcore'
 base { archivesName = 'vramcore' }
 
-repositories {
-    maven { url = 'https://api.modrinth.com/maven' }
-}
-
-configurations { productionMods }
-
 dependencies {
-    productionMods 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
-    productionMods 'maven.modrinth:iris:1.10.8+1.21.11-fabric'
-    productionMods 'maven.modrinth:sodium:mc1.21.11-0.8.12-fabric'
     minecraft 'com.mojang:minecraft:1.21.11'
     mappings loom.officialMojangMappings()
     modImplementation 'net.fabricmc:fabric-loader:0.18.4'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
 }
 
 processResources {
@@ -29,8 +19,5 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
 
-// Arranca el juego real con Iris y Sodium y comprueba que el cambio se aplica.
-tasks.register('autoprueba', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
-    mods.from(configurations.productionMods)
-    jvmArgs.add('-Dvramcore.autoprueba=true')
-}
+// Arranca el juego real para comprobar que el mod carga. No forma parte del JAR.
+tasks.register('autoprueba', net.fabricmc.loom.task.prod.ClientProductionRunTask)
