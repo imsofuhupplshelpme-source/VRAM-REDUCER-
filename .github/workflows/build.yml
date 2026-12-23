@@ -1,7 +1,7 @@
 name: Compilar JAR
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +19,14 @@ jobs:
         with:
           name: vramcore-jar
           path: build/libs/*.jar
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=v0.1.0-medidor
+          JAR=build/libs/vramcore-0.1.0-medidor.jar
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$JAR" --clobber
+          else
+            gh release create "$TAG" "$JAR" --target "$GITHUB_SHA" --title "VRAM Core 0.1.0 (medidor)" --notes "Solo mide la memoria de la GPU. Minecraft 1.21.11, Fabric."
+          fi
