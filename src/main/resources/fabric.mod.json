@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "vramcore",
+  "version": "${version}",
+  "name": "VRAM Core (medidor)",
+  "description": "Mide la memoria de texturas y buffers de la GPU. No modifica nada del juego.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.vramcore.VramMeter"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
