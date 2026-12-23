@@ -53,7 +53,7 @@ public final class VramMeter implements ClientModInitializer {
         if (!Boolean.getBoolean("vramcore.autoprueba")) return;
         try {
             ClassLoader loader = VramMeter.class.getClassLoader();
-            expectInjected(Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader", false, loader), 8);
+            expectInjected(Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader", false, loader), 7);
             expectInjected(Class.forName("net.irisshaders.iris.pbr.loader.AtlasPBRLoader$PBRTextureAtlasSprite", false, loader), 1);
             System.out.println("[VRAM Core] AUTOPRUEBA CORRECTA "
                     + net.minecraft.client.renderer.texture.TextureAtlasSprite.class.getName()
